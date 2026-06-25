@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mike Sanborn - Author of The Devil's Millhopper. A thrilling science fiction adventure merging AI, suspense, and Florida's mysterious underground world.">
+<title>Mike Sanborn | Author of The Devil's Millhopper</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- GSAP + Lenis -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.2/dist/lenis.min.js"></script>
+
+<link rel="stylesheet" href="style.css">
+<base target="_blank">
+<base target="_blank">
+</head>
+<body>
+
+<!-- Loader -->
+<div class="site-loader" id="loader">
+  <div class="loader-name">MIKE SANBORN</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- Navigation -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')">SANBORN</div>
+    <ul class="nav-links">
+      <li class="nav-link active" onclick="showPage('home')" data-page="home">Home</li>
+      <li class="nav-link" onclick="showPage('book')" data-page="book">About The Book</li>
+      <li class="nav-link" onclick="showPage('author')" data-page="author">About The Author</li>
+      <li class="nav-link" onclick="showPage('articles')" data-page="articles">Articles</li>
+      <li class="nav-link" onclick="showPage('blog')" data-page="blog">Blog</li>
+      <li class="nav-link" onclick="showPage('connect')" data-page="connect">Connect</li>
+    </ul>
+    <div class="nav-cta" onclick="showPage('connect')">Get In Touch</div>
+    <div class="nav-hamburger" id="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="nav-mobile" id="mobileMenu">
+  <div class="nav-close" onclick="toggleMobileMenu()">✕</div>
+  <div class="nav-link" onclick="showPage('home'); toggleMobileMenu()">Home</div>
+  <div class="nav-link" onclick="showPage('book'); toggleMobileMenu()">About The Book</div>
+  <div class="nav-link" onclick="showPage('author'); toggleMobileMenu()">About The Author</div>
+  <div class="nav-link" onclick="showPage('articles'); toggleMobileMenu()">Articles</div>
+  <div class="nav-link" onclick="showPage('blog'); toggleMobileMenu()">Blog</div>
+  <div class="nav-link" onclick="showPage('connect'); toggleMobileMenu()">Connect With Me</div>
+</div>
+
+<!-- ============================================
+     HOME PAGE
+     ============================================ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero with background image -->
+  <section class="hero">
+    <div class="hero-bg-img"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-stars" id="heroStars"></div>
+
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow" id="heroEyebrow">A NOVEL OF SUSPENSE AND DISCOVERY</div>
+        <h1 class="hero-title" id="heroTitle">
+          THE DEVIL'S<br><em>MILLHOPPER</em>
+        </h1>
+        <p class="hero-subtitle" id="heroSub">Where Ancient Caves Meet Artificial Intelligence</p>
+        <p class="hero-desc" id="heroDesc">
+          Deep beneath the ancient limestone caverns of Florida's Devil's Millhopper, a discovery is waiting—one with the power to alter civilization itself. Jackson Herrick, a brilliant young scientist and AI visionary, finds himself caught in a crisis beyond imagination as science, ethics, and human nature collide.
+        </p>
+        <div class="hero-buttons" id="heroBtns">
+          <div class="btn-primary" onclick="showPage('book')">
+            Explore The Book
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+              <path d="M2 7H12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="btn-secondary" onclick="showPage('author')">
+            Meet The Author
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-book" id="heroBook">
+        <div class="hero-book-wrapper">
+          <div class="hero-book-glow"></div>
+          <img src="book-cover.jpeg" alt="The Devil's Millhopper by Mike Sanborn" class="hero-book-img" id="heroBookImg">
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" id="heroScroll" onclick="document.querySelector('#home-about').scrollIntoView({behavior:'smooth'})">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- About Preview with forest background -->
+  <section class="section about-preview" id="home-about">    
+    <div class="section-overlay"></div>
+    <div class="section-inner">
+      <div class="about-preview-grid">
+        <div class="about-preview-img-wrap fade-in">
+          <img src="author.jpeg" alt="Mike Sanborn" class="author-img" onerror="this.src='author.jpeg'">
+        </div>
+        <div class="about-preview-text">
+          <div class="section-label fade-in">About The Author</div>
+          <h2 class="section-title fade-in">A Storyteller <em>Rooted in</em><br>Real Wilderness</h2>
+          <div class="gold-divider fade-in"></div>
+          <p class="fade-in">
+            Mike Sanborn is a lifelong outdoorsman, entrepreneur, coach, and storyteller whose roots run deep in the forests, swamps, and natural landscapes of Central Florida. Raised in the Ocala National Forest, he spent his childhood exploring wilderness areas, learning survival skills, and developing a profound appreciation for nature.
+          </p>
+          <p class="fade-in">
+            A graduate of Gainesville High School and the University of Florida, Mike combines firsthand knowledge of Florida's hidden natural wonders with a passion for adventure, faith, and innovation. His experiences exploring caves near the Devil's Millhopper, working as a general contractor, operating an outdoor recreation resort, coaching youth sports, and serving as a Boy Scout leader have all contributed to the authenticity and depth of his storytelling.
+          </p>
+          <div class="quote-block fade-in">
+            <p>"For more than five decades, Mike has drawn inspiration from his Christian faith, family values, and belief in personal responsibility. His novels blend action, exploration, moral questions, and thought-provoking themes."</p>
+          </div>
+          <div class="btn-secondary fade-in" style="display:inline-flex; margin-top:8px;" onclick="showPage('author')">
+            Read Full Biography
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="margin-left:8px">
+              <path d="M2 7H12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Book Preview with cave background -->
+  <section class="section book-preview">
+    <div class="section-bg-img" style="background-image: url('bg-cave.jpg');"></div>
+    <div class="section-overlay"></div>
+    <div class="section-inner">
+      <div class="book-preview-grid">
+        <div class="fade-in">
+          <img src="book-cover.jpeg" alt="Book Cover" class="book-cover-small" id="bookCoverSmall">
+        </div>
+        <div>
+          <div class="section-label fade-in">The Book</div>
+          <h2 class="section-title fade-in">The Devil's <em>Millhopper</em></h2>
+          <div class="gold-divider fade-in"></div>
+          <p class="fade-in" style="font-size:1.05rem; font-weight:400; color:var(--color-cream-dim); line-height:1.8; margin-bottom:16px;">
+            What if one breakthrough in artificial intelligence could change the future of humanity forever? Deep beneath the ancient limestone caverns of Florida's Devil's Millhopper, a discovery is waiting—one with the power to alter civilization itself.
+          </p>
+          <p class="fade-in" style="font-size:1.05rem; font-weight:400; color:var(--color-cream-dim); line-height:1.8; margin-bottom:32px;">
+            Jackson Herrick, a brilliant young scientist and AI visionary, finds himself caught in a crisis beyond imagination. Combining high-stakes suspense, cutting-edge technology, adventure, romance, and spiritual reflection, The Devil's Millhopper is a thrilling journey into the possibilities—and dangers—of the future.
+          </p>
+          <div class="themes-grid fade-in">
+            <div class="theme-card">
+              <div class="theme-icon">🤖</div>
+              <div class="theme-name">Artificial Intelligence</div>
+              <div class="theme-desc">Self-learning AI capable of thinking, learning, and evolving like a human being.</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">⛰️</div>
+              <div class="theme-name">Florida Caves</div>
+              <div class="theme-desc">Ancient limestone caverns and the mysterious beauty of Florida's underground world.</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">⚖️</div>
+              <div class="theme-name">Ethics & Morality</div>
+              <div class="theme-desc">Can intelligence exist without morality? Should humanity create something more powerful than itself?</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">🔬</div>
+              <div class="theme-name">Science & Faith</div>
+              <div class="theme-desc">Where cutting-edge technology meets timeless human values and spiritual reflection.</div>
+            </div>
+          </div>
+          <div class="btn-primary fade-in" style="display:inline-flex; margin-top:32px;" onclick="showPage('book')">
+            Discover More
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section testimonials-section">
+    <div class="section-inner">
+      <div class="section-label fade-in">What Readers Say</div>
+      <h2 class="section-title fade-in">Reader <em>Reviews</em></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Mike Sanborn masterfully blends science, faith, and suspense into a story that kept me turning pages late into the night. The exploration of artificial intelligence feels remarkably relevant, while the Florida cave setting creates a unique atmosphere unlike anything I've read before."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Robert H.</div>
+            <div class="testimonial-role">Technology Enthusiast</div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Devil's Millhopper offers far more than a typical sci-fi thriller. The characters are engaging, the ethical questions are fascinating, and the story explores humanity's relationship with technology in a way that feels both exciting and believable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Melissa T.</div>
+            <div class="testimonial-role">Science Fiction Reader</div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The combination of advanced technology and Florida's natural underground world makes this novel truly stand out. Sanborn's firsthand knowledge of the environment adds authenticity to every scene, while the AI storyline raises questions that stay with you long after finishing the book."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">James R.</div>
+            <div class="testimonial-role">Outdoor Adventurer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section values-section">
+    <div class="section-bg-img" style="background-image: url('bg-values.jpg');"></div>
+    <div class="section-overlay-dark"></div>
+    <div class="section-inner">
+      <div class="section-label fade-in">Core Themes</div>
+      <h2 class="section-title fade-in">What <em>Drives</em> The Story</h2>
+      <div class="values-grid">
+        <div class="value-card fade-in">
+          <div class="value-number">01</div>
+          <div class="value-title">Exploration</div>
+          <p class="value-text">Journey into the hidden wonders of Florida's underground world and the uncharted territories of artificial intelligence.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">02</div>
+          <div class="value-title">Ethics</div>
+          <p class="value-text">Confronting the moral responsibilities that accompany innovation and technological advancement.</p>
+        </div>
+        <div class="value-card fade-in">
+          <div class="value-number">03</div>
+          <div class="value-title">Faith</div>
+          <p class="value-text">Blending technological imagination with timeless human values and spiritual reflection.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">MIKE SANBORN</div>
+          <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li class="footer-link" onclick="showPage('home')">Home</li>
+            <li class="footer-link" onclick="showPage('book')">About The Book</li>
+            <li class="footer-link" onclick="showPage('author')">About The Author</li>
+            <li class="footer-link" onclick="showPage('articles')">Articles</li>
+            <li class="footer-link" onclick="showPage('blog')">Blog</li>
+            <li class="footer-link" onclick="showPage('connect')">Connect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">The Book</div>
+          <ul class="footer-links">
+            <li class="footer-link">The Devil's Millhopper</li>
+            <li class="footer-link">By Mike Sanborn</li>
+            <li class="footer-link" onclick="showPage('connect')">Request Copy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+        <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================
+     ABOUT THE BOOK PAGE
+     ============================================ -->
+<div id="page-book" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-bg-img" style="background-image: url('bg-cave.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">The Novel</div>
+      <h1 class="page-hero-title">The Devil's <em>Millhopper</em></h1>
+      <div class="page-hero-line"></div>
+    </div>
+  </section>
+
+  <section class="section book-detail">
+    <div class="section-inner">
+      <div class="book-detail-grid">
+        <div class="book-cover-wrap fade-in">
+          <img src="book-cover.jpeg" alt="Book Cover" class="book-cover-main" id="bookCoverDetail">
+          <div class="book-meta">
+            <div class="book-meta-item">
+              <div class="book-meta-label">Author</div>
+              <div class="book-meta-value">Mike Sanborn</div>
+            </div>
+            <div class="book-meta-item">
+              <div class="book-meta-label">Genre</div>
+              <div class="book-meta-value">Science Fiction / Techno-Thriller</div>
+            </div>
+            <div class="book-meta-item">
+              <div class="book-meta-label">Theme</div>
+              <div class="book-meta-value">AI, Ethics & Adventure</div>
+            </div>
+            <div class="book-meta-item">
+              <div class="book-meta-label">Setting</div>
+              <div class="book-meta-value">Florida's Underground</div>
+            </div>
+          </div>
+          <div style="margin-top:24px;">
+            <div class="btn-primary" onclick="showPage('connect')" style="width:100%; justify-content:center;">
+              Request A Copy
+            </div>
+          </div>
+        </div>
+
+        <div class="book-info fade-in">
+          <h2 class="book-info-title">The Devil's Millhopper</h2>
+          <p class="book-info-subtitle">Where Ancient Caves Meet Artificial Intelligence</p>
+
+          <p>What if one breakthrough in artificial intelligence could change the future of humanity forever?</p>
+
+          <p>Deep beneath the ancient limestone caverns of Florida's Devil's Millhopper, a discovery is waiting—one with the power to alter civilization itself.</p>
+
+          <p>Jackson Herrick, a brilliant young scientist and AI visionary, finds himself caught in a crisis beyond imagination. As he wrestles with the consequences of an unprecedented technological breakthrough, he is drawn into a world where science, ethics, government interests, and human nature collide.</p>
+
+          <p>Alongside a talented team of researchers at the University of Florida, Jackson embarks on an ambitious quest to create a self-learning artificial intelligence capable of thinking, learning, and evolving like a human being. But as their innovation advances, difficult questions emerge:</p>
+
+          <ul class="book-questions">
+            <li><span class="arrow">→</span> Can intelligence exist without morality?</li>
+            <li><span class="arrow">→</span> Should humanity create something more powerful than itself?</li>
+            <li><span class="arrow">→</span> Who controls technology once it becomes self-aware?</li>
+            <li><span class="arrow">→</span> And what happens when innovation outpaces wisdom?</li>
+          </ul>
+
+          <div class="quote-block">
+            <p>"Combining high-stakes suspense, cutting-edge technology, adventure, romance, and spiritual reflection, The Devil's Millhopper is a thrilling journey into the possibilities—and dangers—of the future."</p>
+          </div>
+
+          <p>Perfect for readers who enjoy science fiction, techno-thrillers, artificial intelligence themes, and thought-provoking adventures, this novel challenges us to consider not only what we can create, but what we should create.</p>
+
+          <div class="gold-divider"></div>
+
+          <h3 class="book-features-title">Featured Themes</h3>
+          <div class="themes-grid">
+            <div class="theme-card">
+              <div class="theme-icon">🤖</div>
+              <div class="theme-name">Artificial Intelligence</div>
+              <div class="theme-desc">Creating self-learning machines capable of thinking, learning, and evolving like human beings.</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">⛰️</div>
+              <div class="theme-name">Florida's Underground</div>
+              <div class="theme-desc">Ancient limestone caverns, natural sinkholes, and the mysterious beauty of Devil's Millhopper.</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">⚖️</div>
+              <div class="theme-name">Moral Questions</div>
+              <div class="theme-desc">Teaching machines to think is one challenge; teaching them ethical decision-making is another entirely.</div>
+            </div>
+            <div class="theme-card">
+              <div class="theme-icon">🔬</div>
+              <div class="theme-name">Science & Faith</div>
+              <div class="theme-desc">Where technological advancement meets timeless spiritual reflection and human values.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Amazon Purchase Options -->
+  <section class="section amazon-section">
+    <div class="section-inner">
+      <div class="section-label fade-in">Get Your Copy</div>
+      <h2 class="section-title fade-in">Available <em>On</em> Amazon</h2>
+      <div class="gold-divider fade-in"></div>
+      <p class="fade-in" style="font-size:1.05rem; font-weight:400; color:var(--color-cream-dim); line-height:1.8; max-width:600px; margin-bottom:40px;">
+        The Devil's Millhopper is available in multiple formats. Choose the one that suits your reading preference and start your journey today.
+      </p>
+      <div class="amazon-grid">
+        <div class="amazon-card fade-in">
+          <div class="amazon-icon">📱</div>
+          <div class="amazon-format">E-Book</div>
+          <div class="amazon-desc">Instant digital download. Read on Kindle, tablet, or phone.</div>
+          <a href="https://www.amazon.com" target="_blank" class="amazon-btn">Buy E-Book</a>
+        </div>
+        <div class="amazon-card fade-in">
+          <div class="amazon-icon">📖</div>
+          <div class="amazon-format">Paperback</div>
+          <div class="amazon-desc">Classic softcover edition. Perfect for reading anywhere.</div>
+          <a href="https://www.amazon.com" target="_blank" class="amazon-btn">Buy Paperback</a>
+        </div>
+        <div class="amazon-card fade-in">
+          <div class="amazon-icon">📚</div>
+          <div class="amazon-format">Hardcover</div>
+          <div class="amazon-desc">Premium hardbound edition. A lasting addition to your library.</div>
+          <a href="https://www.amazon.com" target="_blank" class="amazon-btn">Buy Hardcover</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials on Book Page -->
+  <section class="section testimonials-section" style="background:var(--color-forest-dark);">
+    <div class="section-inner">
+      <div class="section-label fade-in">What Readers Say</div>
+      <h2 class="section-title fade-in">Reader <em>Reviews</em></h2>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Mike Sanborn masterfully blends science, faith, and suspense into a story that kept me turning pages late into the night. The exploration of artificial intelligence feels remarkably relevant, while the Florida cave setting creates a unique atmosphere unlike anything I've read before."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Robert H.</div>
+            <div class="testimonial-role">Technology Enthusiast</div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The Devil's Millhopper offers far more than a typical sci-fi thriller. The characters are engaging, the ethical questions are fascinating, and the story explores humanity's relationship with technology in a way that feels both exciting and believable."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">Melissa T.</div>
+            <div class="testimonial-role">Science Fiction Reader</div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The combination of advanced technology and Florida's natural underground world makes this novel truly stand out. Sanborn's firsthand knowledge of the environment adds authenticity to every scene, while the AI storyline raises questions that stay with you long after finishing the book."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-name">James R.</div>
+            <div class="testimonial-role">Outdoor Adventurer</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">MIKE SANBORN</div>
+          <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li class="footer-link" onclick="showPage('home')">Home</li>
+            <li class="footer-link" onclick="showPage('book')">About The Book</li>
+            <li class="footer-link" onclick="showPage('author')">About The Author</li>
+            <li class="footer-link" onclick="showPage('articles')">Articles</li>
+            <li class="footer-link" onclick="showPage('blog')">Blog</li>
+            <li class="footer-link" onclick="showPage('connect')">Connect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">The Book</div>
+          <ul class="footer-links">
+            <li class="footer-link">The Devil's Millhopper</li>
+            <li class="footer-link">By Mike Sanborn</li>
+            <li class="footer-link" onclick="showPage('connect')">Request Copy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+        <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================
+     ABOUT THE AUTHOR PAGE
+     ============================================ -->
+<div id="page-author" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-bg-img" style="background-image: url('bg-about.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">The Author</div>
+      <h1 class="page-hero-title">Mike <em>Sanborn</em></h1>
+      <div class="page-hero-line"></div>
+    </div>
+  </section>
+
+  <section class="section author-full">
+    <div class="section-inner">
+      <div class="author-grid">
+        <div class="author-img-container fade-in">
+          <img src="author.jpeg" alt="Mike Sanborn" class="author-img-main" onerror="this.src='author.jpeg'">
+        </div>
+        <div class="author-bio">
+          <div class="section-label fade-in">Biography</div>
+          <h2 class="fade-in">Mike Sanborn</h2>
+          <h3 class="fade-in">Outdoorsman, Entrepreneur, Coach & Storyteller</h3>
+
+          <p class="fade-in">Mike Sanborn is a lifelong outdoorsman, entrepreneur, coach, and storyteller whose roots run deep in the forests, swamps, and natural landscapes of Central Florida. Raised in the Ocala National Forest, he spent his childhood exploring wilderness areas, learning survival skills, and developing a profound appreciation for nature that would later inspire the vivid settings found throughout his writing.</p>
+
+          <p class="fade-in">A graduate of Gainesville High School and the University of Florida, Mike combines firsthand knowledge of Florida's hidden natural wonders with a passion for adventure, faith, and innovation. His experiences exploring caves near the Devil's Millhopper, working as a general contractor, operating an outdoor recreation resort, coaching youth sports, and serving as a Boy Scout leader have all contributed to the authenticity and depth of his storytelling.</p>
+
+          <div class="quote-block fade-in">
+            <p>"For more than five decades, Mike has drawn inspiration from his Christian faith, family values, and belief in personal responsibility. His novels blend action, exploration, moral questions, and thought-provoking themes that challenge readers to consider humanity's future while remaining grounded in timeless principles."</p>
+          </div>
+
+          <p class="fade-in">With The Devil's Millhopper, Mike Sanborn delivers an unforgettable adventure that merges cutting-edge technology, artificial intelligence, suspense, and the mysterious beauty of Florida's underground world.</p>
+
+          <div class="gold-divider fade-in"></div>
+
+          <p class="fade-in">His novels blend action, exploration, moral questions, and thought-provoking themes that challenge readers to consider humanity's future while remaining grounded in timeless principles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">MIKE SANBORN</div>
+          <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li class="footer-link" onclick="showPage('home')">Home</li>
+            <li class="footer-link" onclick="showPage('book')">About The Book</li>
+            <li class="footer-link" onclick="showPage('author')">About The Author</li>
+            <li class="footer-link" onclick="showPage('articles')">Articles</li>
+            <li class="footer-link" onclick="showPage('blog')">Blog</li>
+            <li class="footer-link" onclick="showPage('connect')">Connect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">The Book</div>
+          <ul class="footer-links">
+            <li class="footer-link">The Devil's Millhopper</li>
+            <li class="footer-link">By Mike Sanborn</li>
+            <li class="footer-link" onclick="showPage('connect')">Request Copy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+        <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================
+     ARTICLES PAGE
+     ============================================ -->
+<div id="page-articles" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-bg-img" style="background-image: url('bg-article.jpg');"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-inner">
+      <div class="page-hero-label">Critical Perspectives</div>
+      <h1 class="page-hero-title">Articles <em>on the Book</em></h1>
+      <div class="page-hero-line"></div>
+    </div>
+  </section>
+
+  <section class="section articles-section">
+    <div class="section-inner">
+      <div class="articles-grid">
+        <div class="article-card fade-in" onclick="showArticleDetail(0)">
+          <div class="article-num">Article 01</div>
+          <h3 class="article-title">The Devil's Millhopper: Where Science Fiction Meets Reality</h3>
+          <p class="article-text">Artificial intelligence is no longer confined to research labs and science fiction novels—it is rapidly becoming part of everyday life. In The Devil's Millhopper, Mike Sanborn explores what might happen when AI evolves beyond today's limitations and begins to mimic the human mind...</p>
+          <div class="article-read-more">Read Full Article →</div>
+        </div>
+        <div class="article-card fade-in" onclick="showArticleDetail(1)">
+          <div class="article-num">Article 02</div>
+          <h3 class="article-title">The Ethical Questions Behind Artificial Intelligence</h3>
+          <p class="article-text">As artificial intelligence becomes more sophisticated, society faces increasingly difficult ethical questions. Who determines the rules that guide AI? Can a machine understand morality? What safeguards should exist before autonomous systems are trusted with important decisions?...</p>
+          <div class="article-read-more">Read Full Article →</div>
+        </div>
+        <div class="article-card fade-in" onclick="showArticleDetail(2)">
+          <div class="article-num">Article 03</div>
+          <h3 class="article-title">Why The Devil's Millhopper Stands Out in Modern Science Fiction</h3>
+          <p class="article-text">Science fiction often focuses on distant galaxies or futuristic worlds. The Devil's Millhopper takes a different approach by grounding its story in real locations, realistic technology, and believable human struggles...</p>
+          <div class="article-read-more">Read Full Article →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Article Detail View -->
+  <div id="articleDetail" style="display:none; background:var(--color-forest-deep); padding-top:var(--nav-height);">
+    <div class="blog-detail">
+      <div class="blog-back" onclick="hideArticleDetail()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Articles
+      </div>
+      <div class="blog-card-cat" id="articleDetailCat"></div>
+      <h1 id="articleDetailTitle"></h1>
+      <div class="gold-divider" style="margin: 24px 0;"></div>
+      <div id="articleDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">MIKE SANBORN</div>
+          <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li class="footer-link" onclick="showPage('home')">Home</li>
+            <li class="footer-link" onclick="showPage('book')">About The Book</li>
+            <li class="footer-link" onclick="showPage('author')">About The Author</li>
+            <li class="footer-link" onclick="showPage('articles')">Articles</li>
+            <li class="footer-link" onclick="showPage('blog')">Blog</li>
+            <li class="footer-link" onclick="showPage('connect')">Connect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">The Book</div>
+          <ul class="footer-links">
+            <li class="footer-link">The Devil's Millhopper</li>
+            <li class="footer-link">By Mike Sanborn</li>
+            <li class="footer-link" onclick="showPage('connect')">Request Copy</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+        <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================
+     BLOG PAGE
+     ============================================ -->
+<div id="page-blog" class="page">
+
+  <!-- Blog listing -->
+  <div id="blogListing">
+    <section class="page-hero">
+      <div class="page-hero-bg-img" style="background-image: url('bg-blog.jpg');"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-inner">
+        <div class="page-hero-label">Thoughts & Perspectives</div>
+        <h1 class="page-hero-title">Blog <em>& Insights</em></h1>
+        <div class="page-hero-line"></div>
+      </div>
+    </section>
+
+    <section class="section" style="background:var(--color-forest);">
+      <div class="section-inner">
+        <div class="blog-grid">
+          <div class="blog-card fade-in" onclick="showBlogPost(0)">
+            <div class="blog-card-header">
+              <div class="blog-card-cat">On Technology</div>
+              <h3 class="blog-card-title">Could Artificial Intelligence Ever Become Self-Aware?</h3>
+              <p class="blog-card-excerpt">One of the most fascinating questions in technology today is whether artificial intelligence could someday become self-aware. In The Devil's Millhopper, Mike Sanborn imagines a world where researchers attempt to move beyond simple programming and create systems capable of learning, adapting, and developing unique responses...</p>
+            </div>
+            <div class="blog-card-footer">
+              <div class="blog-card-read">
+                Read Article
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7H12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card fade-in" onclick="showBlogPost(1)">
+            <div class="blog-card-header">
+              <div class="blog-card-cat">On Inspiration</div>
+              <h3 class="blog-card-title">Exploring the Real-Life Inspiration Behind The Devil's Millhopper</h3>
+              <p class="blog-card-excerpt">Many novels feature fictional settings, but The Devil's Millhopper draws inspiration from real places in Florida. Author Mike Sanborn spent years exploring the natural environments that inspired the book's locations, including the famous Devil's Millhopper Geological State Park and nearby cave systems...</p>
+            </div>
+            <div class="blog-card-footer">
+              <div class="blog-card-read">
+                Read Article
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7H12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="blog-card fade-in" onclick="showBlogPost(2)">
+            <div class="blog-card-header">
+              <div class="blog-card-cat">On Faith</div>
+              <h3 class="blog-card-title">Faith, Technology, and the Future of Humanity</h3>
+              <p class="blog-card-excerpt">Can faith and technology coexist? This question plays an important role throughout The Devil's Millhopper. While the novel explores advanced artificial intelligence and scientific innovation, it also examines the moral and spiritual questions that accompany progress...</p>
+            </div>
+            <div class="blog-card-footer">
+              <div class="blog-card-read">
+                Read Article
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                  <path d="M2 7H12M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div>
+            <div class="footer-brand-name">MIKE SANBORN</div>
+            <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+          </div>
+          <div>
+            <div class="footer-col-title">Navigate</div>
+            <ul class="footer-links">
+              <li class="footer-link" onclick="showPage('home')">Home</li>
+              <li class="footer-link" onclick="showPage('book')">About The Book</li>
+              <li class="footer-link" onclick="showPage('author')">About The Author</li>
+              <li class="footer-link" onclick="showPage('articles')">Articles</li>
+              <li class="footer-link" onclick="showPage('blog')">Blog</li>
+              <li class="footer-link" onclick="showPage('connect')">Connect</li>
+            </ul>
+          </div>
+          <div>
+            <div class="footer-col-title">The Book</div>
+            <ul class="footer-links">
+              <li class="footer-link">The Devil's Millhopper</li>
+              <li class="footer-link">By Mike Sanborn</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+          <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Blog Detail -->
+  <div id="blogDetail" style="display:none; background:var(--color-forest-deep); padding-top:var(--nav-height);">
+    <div class="blog-detail">
+      <div class="blog-back" onclick="hideBlogPost()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+          <path d="M12 7H2M6 3L2 7l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Back to Blog
+      </div>
+      <div class="blog-card-cat" id="blogDetailCat"></div>
+      <h1 id="blogDetailTitle"></h1>
+      <div class="gold-divider" style="margin: 24px 0;"></div>
+      <div id="blogDetailContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================
+     CONNECT PAGE
+     ============================================ -->
+<div id="page-connect" class="page">
+  <section class="connect-section">
+    <div class="section-bg-img" style="background-image: url('bg-connect.jpg');"></div>
+    <div class="section-overlay"></div>
+    <div class="section-inner" style="padding-top:0;">
+      <div class="connect-grid">
+        <div class="connect-info fade-in">
+          <div class="section-label">Get In Touch</div>
+          <h2>Connect With <em>Me</em></h2>
+          <div class="gold-divider"></div>
+          <p>Whether you're a reader with a question, a journalist seeking an interview, 
+          or simply someone moved by the work — I'd love to hear from you. 
+          Every message is read personally.</p>
+          <p>Use the form to reach out. I respond to every inquiry personally.</p>
+        </div>
+
+        <div class="fade-in">
+          <div class="contact-form" id="contactFormWrapper">
+            <div id="contactFormBody">
+              <h2 class="form-title">Send a Message</h2>
+              <p class="form-subtitle">I respond to every inquiry personally.</p>
+
+              <div class="form-group">
+                <label class="form-label" for="name">Full Name</label>
+                <input type="text" id="name" class="form-input" placeholder="Your full name">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address</label>
+                <input type="email" id="email" class="form-input" placeholder="your@email.com">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="subject">Subject</label>
+                <select id="subject" class="form-select">
+                  <option value="">Select a topic...</option>
+                  <option>Book Inquiry</option>
+                  <option>Interview Request</option>
+                  <option>Reading / Event</option>
+                  <option>General Message</option>
+                  <option>Collaboration</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="message">Your Message</label>
+                <textarea id="message" class="form-textarea" placeholder="Share your thoughts..."></textarea>
+              </div>
+
+              <button class="form-submit" onclick="submitForm()">
+                Send Message &nbsp;→
+              </button>
+            </div>
+
+            <div class="form-success" id="formSuccess">
+              <div class="checkmark">✦</div>
+              <h3>Message Received</h3>
+              <p>Thank you for reaching out. I'll be in touch personally soon.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand-name">MIKE SANBORN</div>
+          <p class="footer-brand-tagline">Author of The Devil's Millhopper — a thrilling adventure merging AI, suspense, and Florida's mysterious underground world.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Navigate</div>
+          <ul class="footer-links">
+            <li class="footer-link" onclick="showPage('home')">Home</li>
+            <li class="footer-link" onclick="showPage('book')">About The Book</li>
+            <li class="footer-link" onclick="showPage('author')">About The Author</li>
+            <li class="footer-link" onclick="showPage('articles')">Articles</li>
+            <li class="footer-link" onclick="showPage('blog')">Blog</li>
+            <li class="footer-link" onclick="showPage('connect')">Connect</li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">The Book</div>
+          <ul class="footer-links">
+            <li class="footer-link">The Devil's Millhopper</li>
+            <li class="footer-link">By Mike Sanborn</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 Mike Sanborn. All rights reserved.</div>
+        <div class="footer-tagline-bottom">Where Ancient Caves Meet Artificial Intelligence</div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
