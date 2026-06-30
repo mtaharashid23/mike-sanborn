@@ -9,9 +9,9 @@
   --color-forest: #ffffff;
   --color-brown: #e4d8c4;
   --color-brown-light: #d6c6a8;
-  --color-olive: #5c4f44;
-  --color-olive-bright: #7a6a5a;
-  --color-gold: #c79a4b;
+  --color-olive: #4a3f35;
+  --color-olive-bright: #5c4f44;
+  --color-gold: #a87c2e;
 
   /* Rust accent - replaces former teal water accent */
   --color-water: #b3552d;
@@ -20,8 +20,8 @@
 
   /* Neutral colors (text) - ink on ivory */
   --color-cream: #2b211b;
-  --color-cream-dim: rgba(43, 33, 27, 0.72);
-  --color-cream-muted: rgba(43, 33, 27, 0.48);
+  --color-cream-dim: rgba(43, 33, 27, 0.92);
+  --color-cream-muted: rgba(43, 33, 27, 0.75);
   --color-cream-ghost: rgba(43, 33, 27, 0.08);
 
   /* Accent glow */
@@ -55,7 +55,7 @@ body {
   font-family: var(--font-body);
   line-height: 1.7;
   overflow-x: hidden;
-  font-weight: 400;
+  font-weight: 500;
 }
 
 img { max-width: 100%; height: auto; display: block; }
@@ -329,37 +329,34 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   opacity: 0;
   text-transform: uppercase;
   color: var(--color-cream);
-  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
 }
 
 .hero-title em {
   font-style: normal;
   color: var(--color-gold);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: 0.08em;
 }
 
 .hero-subtitle {
   font-family: var(--font-display);
   font-size: clamp(0.9rem, 1.8vw, 1.2rem);
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-olive-bright);
   letter-spacing: 0.15em;
   text-transform: uppercase;
   margin-bottom: 32px;
   opacity: 0;
-  text-shadow: 0 2px 15px rgba(0,0,0,0.5);
 }
 
 .hero-desc {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   max-width: 480px;
   margin-bottom: 48px;
   opacity: 0;
-  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
 }
 
 .hero-buttons {
@@ -549,7 +546,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .section-title em {
   font-style: normal;
   color: var(--color-gold);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 /* ============================================
@@ -604,7 +601,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .about-preview-text p {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 20px;
@@ -622,7 +619,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-family: var(--font-body);
   font-size: 1.3rem;
   font-style: italic;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream);
   line-height: 1.6;
   margin: 0;
@@ -688,7 +685,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .theme-desc {
   font-size: 0.9rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
   line-height: 1.6;
 }
@@ -731,7 +728,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .testimonial-text {
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 24px;
@@ -755,7 +752,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .testimonial-role {
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-olive);
 }
 
@@ -816,7 +813,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .value-text {
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
 }
@@ -864,13 +861,12 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   max-width: 700px;
   text-transform: uppercase;
   color: var(--color-cream);
-  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
 }
 
 .page-hero-title em { 
   font-style: normal; 
   color: var(--color-gold); 
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .page-hero-line {
@@ -947,7 +943,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .book-info-subtitle {
   font-family: var(--font-display);
   font-size: 1.1rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-olive);
   margin-bottom: 32px;
   letter-spacing: 0.1em;
@@ -956,7 +952,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .book-info p {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 20px;
@@ -1055,7 +1051,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .article-text {
   font-size: 0.95rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   position: relative;
@@ -1131,7 +1127,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .author-bio h3 {
   font-family: var(--font-display);
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-olive);
   margin-bottom: 40px;
   letter-spacing: 0.1em;
@@ -1140,7 +1136,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .author-bio p {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 20px;
@@ -1200,7 +1196,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .blog-card-excerpt {
   font-size: 1rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
 }
@@ -1250,7 +1246,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .blog-detail p {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 24px;
@@ -1309,12 +1305,12 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .connect-info h2 em {
   font-style: normal;
   color: var(--color-gold);
-  font-weight: 400;
+  font-weight: 500;
 }
 
 .connect-info p {
   font-size: 1.15rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.8;
   margin-bottom: 40px;
@@ -1369,7 +1365,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .social-info-sub {
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
 }
 
@@ -1393,7 +1389,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .form-subtitle {
   font-size: 0.95rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
   margin-bottom: 36px;
 }
@@ -1423,7 +1419,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   padding: 14px 18px;
   font-family: var(--font-body);
   font-size: 1.05rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream);
   transition: border-color var(--transition);
   outline: none;
@@ -1534,7 +1530,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .footer-brand-tagline {
   font-size: 0.9rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
   line-height: 1.7;
   max-width: 280px;
@@ -1559,7 +1555,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .footer-link {
   font-size: 0.85rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
   cursor: pointer;
   transition: color var(--transition);
@@ -1575,7 +1571,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .footer-copy {
   font-size: 0.75rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-muted);
 }
 
@@ -1806,7 +1802,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .amazon-desc {
   font-size: 0.9rem;
-  font-weight: 400;
+  font-weight: 500;
   color: var(--color-cream-dim);
   line-height: 1.7;
   margin-bottom: 28px;
