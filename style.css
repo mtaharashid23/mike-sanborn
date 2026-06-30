@@ -3,31 +3,31 @@
    Based on actual book cover and Florida cave/forest imagery
    ============================================ */
 :root {
-  /* Deep forest & cave colors */
-  --color-forest-deep: #0f0d08;
-  --color-forest-dark: #1a1610;
-  --color-forest: #252019;
-  --color-brown: #3d3326;
-  --color-brown-light: #5c4f3d;
-  --color-olive: #8b7d5a;
-  --color-olive-bright: #b5a87a;
-  --color-gold: #d4c99a;
+  /* Ivory / rust / gold editorial palette */
+  --color-forest-deep: #faf6ef;
+  --color-forest-dark: #f2ead9;
+  --color-forest: #ffffff;
+  --color-brown: #e4d8c4;
+  --color-brown-light: #d6c6a8;
+  --color-olive: #5c4f44;
+  --color-olive-bright: #7a6a5a;
+  --color-gold: #c79a4b;
 
-  /* Cave water accent - blue-green from sinkhole */
-  --color-water: #2d5a4e;
-  --color-water-bright: #3d7a6a;
-  --color-water-pale: rgba(45, 90, 78, 0.2);
+  /* Rust accent - replaces former teal water accent */
+  --color-water: #b3552d;
+  --color-water-bright: #8a3e1f;
+  --color-water-pale: rgba(179, 85, 45, 0.1);
 
-  /* Neutral colors */
-  --color-cream: #e8e0cc;
-  --color-cream-dim: rgba(232, 224, 204, 0.75);
-  --color-cream-muted: rgba(232, 224, 204, 0.45);
-  --color-cream-ghost: rgba(232, 224, 204, 0.1);
+  /* Neutral colors (text) - ink on ivory */
+  --color-cream: #2b211b;
+  --color-cream-dim: rgba(43, 33, 27, 0.72);
+  --color-cream-muted: rgba(43, 33, 27, 0.48);
+  --color-cream-ghost: rgba(43, 33, 27, 0.08);
 
   /* Accent glow */
-  --color-accent: #2d5a4e;
-  --color-accent-light: #3d7a6a;
-  --color-accent-glow: rgba(45, 90, 78, 0.25);
+  --color-accent: #b3552d;
+  --color-accent-light: #8a3e1f;
+  --color-accent-glow: rgba(179, 85, 45, 0.16);
 
   /* Fonts */
   --font-display: 'Cinzel', Georgia, serif;
@@ -88,7 +88,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .nav.scrolled {
-  background: rgba(15, 13, 8, 0.95);
+  background: rgba(250, 246, 238, 0.93);
   backdrop-filter: blur(20px);
   border-bottom-color: var(--color-accent-glow);
 }
@@ -233,14 +233,14 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .page-hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(15, 13, 8, 0.82);
+  background: rgba(250, 246, 238, 0.88);
   z-index: 1;
 }
 
 .section-overlay-dark {
   position: absolute;
   inset: 0;
-  background: rgba(15, 13, 8, 0.92);
+  background: rgba(250, 246, 238, 0.94);
   z-index: 1;
 }
 
@@ -375,7 +375,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-weight: 600;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--color-cream);
+  color: #ffffff;
   background: var(--color-water);
   padding: 16px 36px;
   border-radius: 2px;
@@ -389,8 +389,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .btn-primary:hover {
   background: var(--color-water-bright);
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px rgba(45, 90, 78, 0.4);
-  border-color: rgba(232, 224, 204, 0.1);
+  box-shadow: 0 12px 40px rgba(179, 85, 45, 0.4);
+  border-color: rgba(228, 216, 196, 0.9);
 }
 
 .btn-secondary {
@@ -408,14 +408,14 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: rgba(15, 13, 8, 0.3);
+  background: rgba(250, 246, 238, 0.55);
   backdrop-filter: blur(10px);
 }
 .btn-secondary:hover {
   border-color: var(--color-water-bright);
-  color: var(--color-gold);
+  color: var(--color-water);
   transform: translateY(-2px);
-  background: rgba(45, 90, 78, 0.15);
+  background: rgba(179, 85, 45, 0.1);
 }
 
 .hero-book {
@@ -437,8 +437,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   border-radius: 4px;
   box-shadow: 
     -30px 20px 80px rgba(0, 0, 0, 0.8),
-    0 0 60px rgba(45, 90, 78, 0.15),
-    0 0 120px rgba(45, 90, 78, 0.08);
+    0 0 60px rgba(179, 85, 45, 0.15),
+    0 0 120px rgba(179, 85, 45, 0.08);
   transform: perspective(1000px) rotateY(-8deg);
   transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
@@ -447,14 +447,14 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   transform: perspective(1000px) rotateY(-2deg) translateY(-8px);
   box-shadow: 
     -20px 30px 100px rgba(0, 0, 0, 0.7),
-    0 0 80px rgba(45, 90, 78, 0.2),
-    0 0 160px rgba(45, 90, 78, 0.12);
+    0 0 80px rgba(179, 85, 45, 0.2),
+    0 0 160px rgba(179, 85, 45, 0.12);
 }
 
 .hero-book-glow {
   position: absolute;
   inset: -30px;
-  background: radial-gradient(ellipse at center, rgba(45, 90, 78, 0.2) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(179, 85, 45, 0.2) 0%, transparent 70%);
   pointer-events: none;
   animation: bookGlow 4s ease-in-out infinite;
 }
@@ -657,8 +657,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .theme-card {
-  background: rgba(26, 22, 16, 0.6);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.75);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 4px;
   padding: 20px;
   transition: all var(--transition);
@@ -667,7 +667,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .theme-card:hover {
   border-color: var(--color-water);
-  background: rgba(45, 90, 78, 0.15);
+  background: rgba(179, 85, 45, 0.15);
   transform: translateY(-2px);
 }
 
@@ -708,8 +708,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .testimonial-card {
-  background: rgba(26, 22, 16, 0.5);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.65);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 4px;
   padding: 40px;
   transition: all var(--transition);
@@ -719,7 +719,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .testimonial-card:hover {
   border-color: var(--color-water);
   transform: translateY(-4px);
-  background: rgba(45, 90, 78, 0.1);
+  background: rgba(179, 85, 45, 0.1);
 }
 
 .testimonial-stars {
@@ -739,7 +739,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .testimonial-author {
-  border-top: 1px solid rgba(232, 224, 204, 0.06);
+  border-top: 1px solid rgba(228, 216, 196, 0.9);
   padding-top: 20px;
 }
 
@@ -774,7 +774,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .value-card {
-  background: rgba(26, 22, 16, 0.4);
+  background: rgba(255, 253, 248, 0.55);
   padding: 50px 40px;
   position: relative;
   overflow: hidden;
@@ -793,7 +793,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .value-card:hover::before { transform: scaleX(1); }
-.value-card:hover { background: rgba(45, 90, 78, 0.1); }
+.value-card:hover { background: rgba(179, 85, 45, 0.1); }
 
 .value-number {
   font-family: var(--font-display);
@@ -801,7 +801,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   font-weight: 700;
   line-height: 1;
   margin-bottom: 16px;
-  color: rgba(45, 90, 78, 0.25);
+  color: rgba(179, 85, 45, 0.25);
 }
 
 .value-title {
@@ -901,21 +901,21 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   border-radius: 6px;
   box-shadow: 
     0 40px 100px rgba(0,0,0,0.7),
-    0 0 60px rgba(45, 90, 78, 0.1);
+    0 0 60px rgba(179, 85, 45, 0.1);
 }
 
 .book-meta {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  background: rgba(232, 224, 204, 0.05);
+  background: rgba(228, 216, 196, 0.4);
   border-radius: 4px;
   overflow: hidden;
   margin-top: 24px;
 }
 
 .book-meta-item {
-  background: rgba(26, 22, 16, 0.6);
+  background: rgba(255, 253, 248, 0.75);
   padding: 16px 20px;
 }
 
@@ -1006,8 +1006,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .article-card {
-  background: rgba(26, 22, 16, 0.5);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.65);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 4px;
   padding: 40px;
   position: relative;
@@ -1113,7 +1113,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   content: '';
   position: absolute;
   top: 20px; left: 20px; right: -20px; bottom: -20px;
-  border: 1.5px solid rgba(45, 90, 78, 0.3);
+  border: 1.5px solid rgba(179, 85, 45, 0.3);
   border-radius: 4px;
   z-index: -1;
 }
@@ -1157,8 +1157,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .blog-card {
-  background: rgba(26, 22, 16, 0.5);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.65);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 4px;
   overflow: hidden;
   transition: all var(--transition);
@@ -1207,7 +1207,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .blog-card-footer {
   padding: 24px 40px;
-  border-top: 1px solid rgba(232, 224, 204, 0.06);
+  border-top: 1px solid rgba(228, 216, 196, 0.9);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1332,8 +1332,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  background: rgba(26, 22, 16, 0.5);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.65);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 4px;
   transition: all var(--transition);
   cursor: pointer;
@@ -1342,7 +1342,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 .social-link:hover {
   border-color: var(--color-water);
-  background: rgba(45, 90, 78, 0.1);
+  background: rgba(179, 85, 45, 0.1);
   transform: translateX(8px);
 }
 
@@ -1375,8 +1375,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 
 /* Contact Form */
 .contact-form {
-  background: rgba(26, 22, 16, 0.6);
-  border: 1px solid rgba(232, 224, 204, 0.06);
+  background: rgba(255, 253, 248, 0.75);
+  border: 1px solid rgba(228, 216, 196, 0.9);
   border-radius: 8px;
   padding: 50px;
   backdrop-filter: blur(20px);
@@ -1417,8 +1417,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .form-select,
 .form-textarea {
   width: 100%;
-  background: rgba(15, 13, 8, 0.6);
-  border: 1px solid rgba(232, 224, 204, 0.08);
+  background: rgba(250, 246, 238, 0.75);
+  border: 1px solid rgba(228, 216, 196, 1);
   border-radius: 4px;
   padding: 14px 18px;
   font-family: var(--font-body);
@@ -1468,7 +1468,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .form-submit:hover {
   background: var(--color-water-bright);
   transform: translateY(-2px);
-  box-shadow: 0 8px 30px rgba(45, 90, 78, 0.4);
+  box-shadow: 0 8px 30px rgba(179, 85, 45, 0.4);
 }
 
 .form-success {
@@ -1503,7 +1503,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
    ============================================ */
 .footer {
   background: var(--color-forest-deep);
-  border-top: 1px solid rgba(232, 224, 204, 0.06);
+  border-top: 1px solid rgba(228, 216, 196, 0.9);
   padding: 60px 0 40px;
 }
 
@@ -1518,7 +1518,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   grid-template-columns: 1.5fr 1fr 1fr;
   gap: 60px;
   padding-bottom: 40px;
-  border-bottom: 1px solid rgba(232, 224, 204, 0.06);
+  border-bottom: 1px solid rgba(228, 216, 196, 0.9);
   margin-bottom: 40px;
 }
 
@@ -1635,7 +1635,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .loader-bar {
   width: 200px;
   height: 2px;
-  background: rgba(232, 224, 204, 0.1);
+  background: rgba(228, 216, 196, 0.6);
   position: relative;
   overflow: hidden;
 }
@@ -1758,8 +1758,8 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 }
 
 .amazon-card {
-  background: rgba(26, 22, 16, 0.5);
-  border: 1.5px solid rgba(232, 224, 204, 0.08);
+  background: rgba(255, 253, 248, 0.65);
+  border: 1.5px solid rgba(228, 216, 196, 1);
   border-radius: 6px;
   padding: 40px 30px;
   text-align: center;
@@ -1832,7 +1832,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .amazon-btn:hover {
   background: var(--color-water-bright);
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(45, 90, 78, 0.4);
+  box-shadow: 0 8px 25px rgba(179, 85, 45, 0.4);
 }
 
 /* Responsive for Amazon section */
