@@ -1500,7 +1500,7 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
 .footer {
   background: var(--color-forest-deep);
   border-top: 1px solid rgba(228, 216, 196, 0.9);
-  padding: 60px 0 40px;
+  padding: 60px 0 0;
 }
 
 .footer-inner {
@@ -1515,7 +1515,6 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   gap: 60px;
   padding-bottom: 40px;
   border-bottom: 1px solid rgba(228, 216, 196, 0.9);
-  margin-bottom: 40px;
 }
 
 .footer-brand-name {
@@ -1567,20 +1566,18 @@ button { cursor: pointer; border: none; background: none; font: inherit; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding: 1rem 0;
 }
 
 .footer-copy {
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 500;
   color: var(--color-cream-muted);
 }
 
 .footer-tagline-bottom {
-  font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 1rem;
   color: var(--color-olive);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 /* ============================================
